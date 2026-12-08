@@ -212,8 +212,30 @@ public class TournamentApp
     // ------------------------------------------------------------ Task 5
     private void WithdrawEntrant()
     {
-        // TODO (Task 5)
-        ConsoleUI.ShowWarning("Withdrawing is not built yet (Task 5).");
+        ConsoleUI.ShowHeader("Main Menu > Registrations > Withdraw an entrant");
+
+        string tag = InputValidator.ReadTag("Tag to withdraw: ");
+        Entrant entrant = manager.FindByTag(tag);
+
+        if (entrant == null)
+        {
+            ConsoleUI.ShowError("No entrant with the tag " + tag + ".");
+            ConsoleUI.Pause();
+            return;
+        }
+
+        ConsoleUI.ShowEntrantTable(new List<Entrant> { entrant });
+
+        if (InputValidator.ReadYesNo("Withdraw " + entrant.Tag + " from the tournament? This cannot be undone."))
+        {
+            manager.Withdraw(entrant.Tag);
+            ConsoleUI.ShowSuccess(entrant.Tag + " has been withdrawn.");
+        }
+        else
+        {
+            ConsoleUI.ShowWarning("Withdrawal cancelled.");
+        }
+
         ConsoleUI.Pause();
     }
 }
