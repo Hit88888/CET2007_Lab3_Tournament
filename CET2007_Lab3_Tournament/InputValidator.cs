@@ -9,23 +9,76 @@ public static class InputValidator
     // ------------------------------------------------------------ Task 2
     public static int ReadIntInRange(string prompt, int min, int max)
     {
-        // TODO (Task 2): this version crashes on "abc" and accepts any number
-        Console.Write(prompt);
-        return Convert.ToInt32(Console.ReadLine());
+        while (true)
+        {
+            Console.Write(prompt);
+            string input = (Console.ReadLine() ?? "").Trim();
+
+            if (!int.TryParse(input, out int value))
+            {
+                ConsoleUI.ShowError("Please enter a whole number.");
+            }
+            else if (value < min || value > max)
+            {
+                ConsoleUI.ShowError("Please enter a number from " + min + " to " + max + ".");
+            }
+            else
+            {
+                return value;
+            }
+        }
     }
 
     public static string ReadTag(string prompt)
     {
-        // TODO (Task 2): this version accepts anything, even an empty tag
-        Console.Write(prompt);
-        return Console.ReadLine();
+        while (true)
+        {
+            Console.Write(prompt);
+            string tag = (Console.ReadLine() ?? "").Trim();
+
+            if (string.IsNullOrEmpty(tag))
+            {
+                ConsoleUI.ShowError("Tag is required.");
+            }
+            else if (tag.Length < 3 || tag.Length > 15)
+            {
+                ConsoleUI.ShowError("Tag must be 3 to 15 characters long.");
+            }
+            else if (!Regex.IsMatch(tag, "^[A-Za-z0-9_]+$"))
+            {
+                ConsoleUI.ShowError("Tag can only use letters, digits and _ (no spaces).");
+            }
+            else
+            {
+                return tag;
+            }
+        }
     }
 
     public static string ReadEmail(string prompt)
     {
-        // TODO (Task 2): this version accepts anything, even "ram@"
-        Console.Write(prompt);
-        return Console.ReadLine();
+        while (true)
+        {
+            Console.Write(prompt);
+            string email = (Console.ReadLine() ?? "").Trim();
+
+            if (string.IsNullOrEmpty(email))
+            {
+                ConsoleUI.ShowError("Email is required.");
+            }
+            else if (email.Length > 50)
+            {
+                ConsoleUI.ShowError("Email must be 50 characters or fewer.");
+            }
+            else if (!Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+            {
+                ConsoleUI.ShowError("Please enter a valid email, for example ram@example.com.");
+            }
+            else
+            {
+                return email;
+            }
+        }
     }
 
     // ------------------------------------------------------------ Given
